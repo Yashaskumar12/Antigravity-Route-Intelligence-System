@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Route Intelligence</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>🌍 Antigravity Route Intelligence</h1>
+            <p>AI-powered routing with real-time maps and safety optimization</p>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Panel: Controls -->
+        <div class="control-panel">
+            <div class="form-section">
+                <h2>Route Finder</h2>
+                
+                <div class="form-group">
+                    <label>From</label>
+                    <input type="text" id="source" value="Central Station" placeholder="Enter starting point">
+                </div>
+
+                <div class="form-group">
+                    <label>To</label>
+                    <input type="text" id="destination" value="Tech Park" placeholder="Enter destination">
+                </div>
+
+                <div class="form-group">
+                    <label>Transport Mode</label>
+                    <select id="transport-mode" class="form-select">
+                        <option value="car">🚗 Car</option>
+                        <option value="train">🚂 Train</option>
+                        <option value="flight">✈️ Flight</option>
+                    </select>
+                </div>
+
+                <div class="toggle-section">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="antigravity">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Antigravity Mode</span>
+                    </label>
+                    <p class="toggle-hint">Prioritize smooth, safe routes</p>
+                </div>
+
+                <button class="btn-primary" onclick="fetchRoutes()">🔍 Find Best Route</button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section"></div>
+        </div>
+
+        <!-- Right Panel: Map -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div id="loading" class="loading-overlay" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing optimal pathways...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
